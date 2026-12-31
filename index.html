@@ -164,10 +164,12 @@ html,body{overflow-x:clip}
   .huruf{opacity:1;animation:none}.pita>div,.coret span,.ketik,dialog#lihat[open]{animation:none}
   .js .muncul{opacity:1;translate:none}#debu{display:none}
 }
+.menu a.bahasa{border:2px solid var(--yellow);border-radius:20px;padding:0 10px;color:var(--yellow)}
+@media (max-width:420px){.menu{gap:12px!important;font-size:14px}}
 </style>
 </head>
 <body>
-<nav class="menu" aria-label="Menu"><a href="#pengalaman">Pengalaman</a><a href="#project">Project</a><a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a></nav>
+<nav class="menu" aria-label="Menu"><a href="#pengalaman">Pengalaman</a><a href="#project">Project</a><a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a><a class="bahasa" href="en.html" lang="en" title="English version">EN</a></nav>
 <main class="wrap">
 <svg id="jalur" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path/></svg>
 
@@ -190,7 +192,7 @@ html,body{overflow-x:clip}
 
 <section id="pengalaman">
   <h2>Pengalaman</h2>
-  <div class="stop"><div class="date">2018 – 2023</div><h3>S.Kom Teknik Informatika, Universitas Kuningan</h3><p>IPK 3,50. Skripsi: aplikasi augmented reality untuk mengenali benda pusaka Desa Nunuk Baru.</p></div>
+  <div class="stop"><div class="date">2018 – 2023</div><h3>Bachelor of Computer Science, Universitas Kuningan</h3><p>IPK 3,50. Skripsi: aplikasi augmented reality untuk mengenali benda pusaka Desa Nunuk Baru.</p></div>
   <div class="stop"><div class="date">Januari 2020</div><h3>Freelance Developer</h3><p>Membuat aplikasi sesuai kebutuhan klien, mulai dari analisis sampai serah terima.</p></div>
   <div class="stop"><div class="date">Juni 2023</div><h3>Guru RPL, SMK Nailul Khoir</h3><p>Mengajar pemrograman, memeriksa kode, dan membimbing project siswa.</p></div>
   <div class="stop"><div class="date">Mei 2024</div><h3>Sertifikat IT Support</h3><p>Jaringan, troubleshooting, administrasi sistem, dan dasar keamanan.</p></div>
@@ -381,7 +383,7 @@ if (!diam) document.querySelectorAll('.fakta b').forEach(b => {
 });
 
 // garis progres + menu aktif
-const maju = document.getElementById('maju'), tautMenu = [...document.querySelectorAll('.menu a')];
+const maju = document.getElementById('maju'), tautMenu = [...document.querySelectorAll('.menu a[href^="#"]')];
 function progres() {
   maju.style.transform = 'scaleX(' + scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ')';
   let aktif;

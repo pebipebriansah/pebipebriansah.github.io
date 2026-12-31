@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebi Pebriansah | Fullstack Developer</title>
+<meta name="description" content="Portfolio of Pebi Pebriansah: fullstack developer and software engineering teacher from Indonesia.">
+<meta property="og:title" content="Pebi Pebriansah | Fullstack Developer">
+<meta property="og:description" content="Web, mobile, and desktop apps. Creator of Guruin and EnKa Connect.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3b34'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffe28a'%3EPP%3C/text%3E%3C/svg%3E">
+<style>
+:root{--board:#1f3b34;--chalk:#f1f0e8;--dim:#b9c9c1;--yellow:#ffe28a;--pink:#ffb3b0;--blue:#a9d8ff;--hand:"Segoe Print","Chalkboard SE","Comic Neue","Comic Sans MS",cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--board);color:var(--chalk);font:17px/1.65 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.07),transparent 45%),radial-gradient(ellipse at 85% 70%,rgba(255,255,255,.05),transparent 40%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.35))}
+[hidden]{display:none!important}
+a{color:var(--yellow)}
+h1,h2,h3{font-family:var(--hand);font-weight:700}
+.wrap{position:relative;max-width:900px;margin:auto;padding:0 24px 0 72px}
+section{padding:56px 0;position:relative}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+h1{font-size:clamp(36px,7.5vw,72px);line-height:1.25}
+h2{font-size:clamp(27px,5vw,38px);margin-bottom:22px}
+h3{font-size:23px;line-height:1.4}
+.date{font-family:var(--hand);color:var(--dim);font-size:15px}
+.lead{max-width:560px;color:var(--dim);margin-top:14px}
+.y{color:var(--yellow)}.p{color:var(--pink)}.b{color:var(--blue)}
+svg.chalk{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.draw *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease}
+.draw.on *{stroke-dashoffset:0}
+.draw *:nth-child(2){transition-delay:.4s}.draw *:nth-child(3){transition-delay:.8s}.draw *:nth-child(n+4){transition-delay:1.1s}
+.garis{width:min(430px,90%);height:18px;color:var(--yellow)}
+#jalur{position:absolute;left:22px;top:0;width:30px;height:100%;color:var(--chalk);opacity:.65;pointer-events:none}
+.stop{position:relative;margin-bottom:38px}
+.stop::before{content:"";position:absolute;left:-46px;top:6px;width:18px;height:18px;border:3px solid var(--yellow);border-radius:50% 46% 52% 48%;background:var(--board)}
+.stop p,.note p{color:var(--dim)}
+.tempel{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center;margin-bottom:64px}
+.foto{position:relative;background:#fbfaf4;padding:10px 10px 14px;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(-1.6deg);transition:transform .3s}
+.tempel:nth-of-type(even) .foto{order:2;transform:rotate(1.6deg)}
+.tempel .foto:hover{transform:rotate(0) scale(1.03)}
+.foto::before{content:"";position:absolute;width:92px;height:26px;background:rgba(255,226,138,.75);top:-13px;left:calc(50% - 46px);transform:rotate(-3deg)}
+.foto>a{display:block}
+.foto img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.tempel .foto.kosong{aspect-ratio:16/10;background:transparent;box-shadow:none;border:3px dashed var(--dim);display:grid;place-items:center}
+.foto.kosong::before{display:none}
+.foto.kosong svg{width:55%;color:var(--blue)}
+.kecil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kecil img{width:100%;aspect-ratio:16/10;object-fit:cover;border:4px solid #fbfaf4;display:block}
+.cap{display:inline-block;font-family:var(--hand);font-size:13px;border:2px solid var(--pink);color:var(--pink);border-radius:40% 48% 45% 50%;padding:0 12px;transform:rotate(-2deg);margin-bottom:6px}
+.note>a{font-family:var(--hand);display:inline-block;margin-top:8px}
+.skill{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.skill ul{list-style:none;margin-top:8px;color:var(--dim)}
+.skill li::before{content:"✓ ";color:var(--yellow)}
+#rahasia{position:relative;border:8px solid #9b6b43;border-radius:8px;background:#172e28;min-height:240px;padding:34px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;overflow:hidden}
+.btn{font-family:var(--hand);color:var(--chalk);background:none;border:2px solid var(--chalk);border-radius:40px 34px 42px 36px;padding:6px 22px;text-decoration:none;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--chalk);color:var(--board)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.menu{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;padding:12px;background:rgba(31,59,52,.92);backdrop-filter:blur(6px);border-bottom:1px dashed rgba(241,240,232,.25)}
+.menu a{font-family:var(--hand);color:var(--chalk);text-decoration:none;font-size:15px}
+.menu a:hover{color:var(--yellow)}
+section{scroll-margin-top:50px}
+.cerita{margin-top:10px;font-size:15px}.cerita b{color:var(--yellow);font-weight:600}
+.alat{margin-top:8px;font-size:13.5px;color:var(--dim)}
+footer{padding:30px 0 40px;color:var(--dim);font-size:14px}
+@media (max-width:700px){
+  .wrap{padding:0 18px 0 50px}
+  #jalur{left:10px}
+  .stop::before{left:-38px}
+  .tempel,.skill{grid-template-columns:1fr}
+  .tempel:nth-of-type(even) .foto{order:0}
+  .tempel{gap:18px}
+}
+/* penyempurnaan tata letak */
+.wrap{max-width:1040px}
+h2{display:inline-block;border-bottom:3px solid var(--yellow);border-radius:0 0 50% 40%/0 0 8px 6px;padding-bottom:4px;margin-bottom:40px}
+.hero{min-height:calc(100vh - 50px)}
+.aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn.utama{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
+.fakta{list-style:none;display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:44px;color:var(--dim);font-size:14px}
+.fakta b{display:block;font-family:var(--hand);font-size:32px;line-height:1.3;color:var(--chalk)}
+.stop{background:rgba(255,255,255,.045);border:1px solid rgba(241,240,232,.14);border-radius:14px;padding:16px 20px;margin-bottom:18px;max-width:720px}
+.stop::before{left:-59px;top:20px}
+.tempel{grid-template-columns:1.1fr 1fr;gap:44px;margin-bottom:40px;padding-bottom:48px;border-bottom:2px dashed rgba(241,240,232,.16)}
+.tempel:nth-of-type(even){grid-template-columns:1fr 1.1fr}
+.note h3{font-size:29px;margin:4px 0 6px}
+.note p{color:#dbe5e0;font-size:16px}
+.cerita{margin-top:14px;padding:12px 16px;border-left:3px solid var(--yellow);background:rgba(0,0,0,.18);border-radius:0 12px 12px 0;font-size:15px}
+.cerita dt{font-family:var(--hand);color:var(--yellow)}
+.cerita dd+dt{margin-top:8px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips li{border:1px solid rgba(241,240,232,.35);border-radius:99px;padding:2px 12px;font-size:13.5px}
+.tautan{display:inline-block;margin-top:14px;font-family:var(--hand);text-decoration:none;border-bottom:2px solid currentColor}
+.tempel .foto.kosong{aspect-ratio:auto;min-height:280px;padding:20px;align-content:center;gap:8px}
+.foto.kosong svg{width:88%;max-width:340px}
+.ket{font-family:var(--hand);font-size:14px;color:var(--dim)}
+.kecil a{transition:transform .2s}.kecil a:hover{transform:translateY(-4px)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.dua>div{border:2px dashed rgba(241,240,232,.25);border-radius:14px;padding:18px}
+.dua h4{font-family:var(--hand);font-size:19px}.dua p{color:var(--dim);font-size:15px}
+.skill{gap:18px}
+.skill>div{background:rgba(255,255,255,.045);border:1px solid rgba(241,240,232,.14);border-radius:14px;padding:20px}
+.skill h3{font-size:19px}
+@media (max-width:760px){
+  .tempel,.tempel:nth-of-type(even),.skill,.dua{grid-template-columns:1fr}
+  .tempel{gap:22px}
+  .tempel:nth-of-type(even) .foto{order:0}
+  .stop::before{left:-51px}
+  .tempel .foto.kosong{min-height:220px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* efek */
+#maju{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:30;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--pink))}
+#debu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.menu a.aktif{color:var(--yellow);text-decoration:underline wavy;text-underline-offset:6px}
+.hero{position:relative}
+.coret{position:absolute;inset:0;pointer-events:none;font-family:var(--hand);color:var(--blue);z-index:-1}
+.coret span{position:absolute;font-size:26px;opacity:.3;translate:var(--x,0) var(--y,0);transition:translate .4s ease-out;animation:ayun 6s ease-in-out infinite alternate;white-space:nowrap}
+.coret span:nth-child(even){color:var(--pink);animation-delay:-3s}
+@keyframes ayun{to{transform:translateY(-16px) rotate(6deg)}}
+.huruf{display:inline-block;opacity:0;animation:tulis .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tulis{from{opacity:0;transform:translateY(18px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
+.ketik{font-family:var(--hand);color:var(--yellow);border-right:3px solid var(--yellow);margin-right:-3px;animation:kedip .8s steps(1) infinite}
+@keyframes kedip{50%{border-color:transparent}}
+.btn{transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.pita{overflow:hidden;margin:10px 0 56px;padding:12px 0;border-block:2px dashed rgba(241,240,232,.25);transform:rotate(-1deg);font-family:var(--hand);font-size:20px;color:var(--dim)}
+.pita>div{display:flex;width:max-content;animation:jalan 32s linear infinite}
+.pita span{white-space:pre}
+.pita:hover>div{animation-play-state:paused}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.js .muncul{opacity:0;translate:0 46px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.js .muncul.tampak{opacity:1;translate:none}
+.foto{will-change:transform;cursor:zoom-in}
+.foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s}
+.foto:hover::after{opacity:1}
+.foto.miring{transition:transform .08s linear;box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.kecil a{cursor:zoom-in}
+.chips li{transition:transform .2s,background .2s}
+.chips li:hover{transform:translateY(-4px) rotate(-3deg);background:var(--yellow);color:var(--board)}
+.stop,.skill>div,.dua>div{transition:border-color .25s,box-shadow .25s,opacity .7s,translate .7s}
+.stop:hover,.skill>div:hover,.dua>div:hover{border-color:var(--yellow);box-shadow:0 0 26px rgba(255,226,138,.16)}
+dialog#lihat{margin:auto;width:min(880px,94vw);max-height:92vh;padding:0;border:3px solid var(--chalk);border-radius:16px;background:var(--board);color:var(--chalk);overflow:hidden}
+dialog#lihat[open]{display:flex;flex-direction:column;animation:buka .3s cubic-bezier(.2,1.3,.4,1)}
+dialog#lihat::backdrop{background:rgba(8,20,17,.82);backdrop-filter:blur(6px)}
+@keyframes buka{from{opacity:0;transform:scale(.88)}}
+#lihat .kepala{display:flex;gap:10px;align-items:center;padding:12px 16px}
+#lihat h2{margin:0 auto 0 0;font-size:20px;border:0;padding:0}
+#lihat .btn{margin:0;background:transparent;font-size:15px;color:var(--chalk);font-family:var(--hand)}
+#lihat .btn.utama{background:var(--yellow);color:var(--board)}
+#lihat .isi{overflow:auto;padding:0 16px 16px;min-height:0}
+#lihat img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
+html,body{overflow-x:clip}
+.wrap,.coret{overflow-x:clip}
+@media (max-width:600px){
+  .coret span{font-size:18px;opacity:.13}
+  #lihat .kepala{padding:10px;gap:6px}
+  #lihat h2{font-size:15px}
+  #lihat .btn{padding:4px 12px;font-size:13px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .huruf{opacity:1;animation:none}.pita>div,.coret span,.ketik,dialog#lihat[open]{animation:none}
+  .js .muncul{opacity:1;translate:none}#debu{display:none}
+}
+.menu a.bahasa{border:2px solid var(--yellow);border-radius:20px;padding:0 10px;color:var(--yellow)}
+@media (max-width:420px){.menu{gap:12px!important;font-size:14px}}
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Menu"><a href="#pengalaman">Experience</a><a href="#project">Projects</a><a href="#keahlian">Skills</a><a href="#kontak">Contact</a><a class="bahasa" href="./" lang="id" title="Versi Indonesia">ID</a></nav>
+<main class="wrap">
+<svg id="jalur" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path/></svg>
+
+<section class="hero">
+  <div class="coret" aria-hidden="true">
+    <span data-d="28" style="left:66%;top:14%">&lt;/&gt;</span><span data-d="-18" style="left:84%;top:34%">{ }</span><span data-d="40" style="left:74%;top:66%">SELECT *</span><span data-d="-30" style="left:91%;top:74%">=&gt;</span><span data-d="16" style="left:90%;top:12%">fn()</span><span data-d="-12" style="left:62%;top:82%">git push</span>
+  </div>
+  <h1>Pebi Pebriansah<br><span class="y">Fullstack Developer</span></h1>
+  <svg class="chalk draw garis" viewBox="0 0 400 18" aria-hidden="true"><path pathLength="1" d="M4 10C90 3 190 14 396 6"/></svg>
+  <p class="lead">I build apps for web, mobile, and desktop. I also teach Software Engineering at SMK Nailul Khoir, a vocational school in Majalengka, Indonesia.</p>
+  <div class="aksi"><a class="btn utama" href="#project">View projects</a><a class="btn" href="#kontak">Contact me</a><a class="btn lihat-cv" href="cv-en.pdf" target="_blank">View CV</a></div>
+  <ul class="fakta">
+    <li><b>2020</b>started freelancing</li>
+    <li><b>650+</b>teachers using Guruin</li>
+    <li><b>3</b>platforms: web, mobile, desktop</li>
+  </ul>
+</section>
+
+<div class="pita" aria-label="Technologies used"><div><span>React · Next.js · Laravel · PHP · Python · FastAPI · Rust · PostgreSQL · Flutter · Kotlin · C# · Electron · Docker · Git · </span><span aria-hidden="true">React · Next.js · Laravel · PHP · Python · FastAPI · Rust · PostgreSQL · Flutter · Kotlin · C# · Electron · Docker · Git · </span></div></div>
+
+<section id="pengalaman">
+  <h2>Experience</h2>
+  <div class="stop"><div class="date">2018 – 2023</div><h3>Bachelor of Computer Science, Universitas Kuningan</h3><p>GPA 3.50. Thesis: an augmented reality app for recognising heritage objects of Nunuk Baru village.</p></div>
+  <div class="stop"><div class="date">January 2020</div><h3>Freelance Developer</h3><p>Building applications to client requirements, from analysis to handover.</p></div>
+  <div class="stop"><div class="date">June 2023</div><h3>Software Engineering Teacher, SMK Nailul Khoir</h3><p>Teaching programming, reviewing code, and mentoring student projects.</p></div>
+  <div class="stop"><div class="date">May 2024</div><h3>IT Support Certificate</h3><p>Networking, troubleshooting, system administration, and security basics.</p></div>
+  <div class="stop"><div class="date">September 2026</div><h3 class="y">Guruin Developer</h3><p>Designed and built an AI-powered question generator on my own. Used by around 650 teachers.</p></div>
+</section>
+
+<section id="project">
+  <h2>Projects</h2>
+
+  <article class="tempel">
+    <div class="foto"><img src="img/guruin.jpg" alt="Home page of Guruin"></div>
+    <div class="note"><span class="cap">own product · solo</span><h3>Guruin</h3>
+      <p>A web app that uses AI to create higher-order thinking questions and teaching modules for the Indonesian national curriculum, with answer keys and explanations.</p>
+      <dl class="cerita"><dt>Challenge</dt><dd>Generating many questions with AI takes a long time.</dd><dt>Solution</dt><dd>The work runs in a background queue, so the page stays usable.</dd></dl>
+      <ul class="chips"><li>Next.js</li><li>FastAPI</li><li>Celery</li><li>ChromaDB</li></ul>
+      <a class="tautan" href="https://soal.lainkaliproject.web.id/" target="_blank" rel="noopener">Visit website →</a>
+    </div>
+  </article>
+
+  <article class="tempel">
+    <div class="foto"><img src="img/enka-dashboard.jpg" alt="Dashboard EnKa Connect (sample data)"></div>
+    <div class="note"><span class="cap">personal project · solo</span><h3>EnKa Connect</h3>
+      <p>A school app for SMK Nailul Khoir: QR attendance, teacher agenda, schedules, report cards, and computer-based exams.</p>
+      <dl class="cerita"><dt>Challenge</dt><dd>Gate attendance must be recorded even when the connection drops.</dd><dt>Solution</dt><dd>The desktop app queues scans locally and sends them on reconnect, keeping the correct scan time.</dd></dl>
+      <div class="kecil">
+        <a href="img/enka-masuk.png" target="_blank"><img src="img/enka-masuk.png" alt="Desktop sign-in screen"></a>
+        <a href="img/enka-gerbang.png" target="_blank"><img src="img/enka-gerbang.png" alt="QR gate (sample data)"></a>
+        <a href="img/enka-siswa.jpg" target="_blank"><img src="img/enka-siswa.jpg" alt="Student management (sample data)"></a>
+      </div>
+      <ul class="chips"><li>Rust</li><li>PostgreSQL</li><li>React</li><li>Flutter</li><li>Electron</li></ul>
+    </div>
+  </article>
+
+  <article class="tempel">
+    <div class="foto"><a href="img/disatu-editor.jpg" target="_blank"><img src="img/disatu-editor.jpg" alt="DisatuStudio editor: photo list, canvas, frame templates, and export (sample photos)"></a></div>
+    <div class="note"><span class="cap">client work · desktop</span><h3>DisatuStudio</h3>
+      <p>A Windows app for Disatu Studio, a photobooth studio in Winduhaji, Kuningan. Users pick a frame template, drag photos into its slots, rotate and crop them, then export a JPG.</p>
+      <dl class="cerita"><dt>Challenge</dt><dd>Detecting the photo slots in a template so every photo fits its place.</dd><dt>Solution</dt><dd>The program finds the transparent areas in the template file and places photos there.</dd></dl>
+      <div class="kecil"><a href="img/disatu-edit-foto.jpg" target="_blank"><img src="img/disatu-edit-foto.jpg" alt="Photo edit dialog: rotate and crop (sample photos)"></a><a href="img/disatu-awal.jpg" target="_blank"><img src="img/disatu-awal.jpg" alt="DisatuStudio start screen"></a></div>
+      <ul class="chips"><li>C#</li><li>Windows</li></ul>
+      <a class="tautan" href="https://www.instagram.com/disatustudio/" target="_blank" rel="noopener">Disatu Studio on Instagram →</a>
+    </div>
+  </article>
+
+  <article class="tempel">
+    <div class="foto"><img src="img/rangkairasa.jpg" alt="Home page of Rangkai Rasa"></div>
+    <div class="note"><span class="cap">continued development</span><h3>Rangkai Rasa</h3>
+      <p>An online flower and gift shop. I took over a live project and improved its interface and user flow.</p>
+      <ul class="chips"><li>Laravel</li><li>PHP</li></ul>
+      <a class="tautan" href="https://rangkairasa.com/" target="_blank" rel="noopener">Visit website →</a>
+    </div>
+  </article>
+
+  <article class="tempel">
+    <div class="foto"><img src="img/asputra.jpg" alt="Home page of AS Putra Group"></div>
+    <div class="note"><span class="cap">frontend developer</span><h3>AS Putra Group</h3>
+      <p>A company profile website in Indonesian, English, and Japanese. I built all landing pages and visitor-facing screens, working with teammates who handled the backend and admin pages.</p>
+      <ul class="chips"><li>Frontend</li><li>Responsive</li><li>Three languages</li></ul>
+      <a class="tautan" href="https://asputra.com/" target="_blank" rel="noopener">Visit website →</a>
+    </div>
+  </article>
+
+  <div class="lain">
+    <h3 class="b">Other projects</h3>
+    <div class="dua">
+      <div><h4>FruitIdentifier</h4><p>An Android app (Kotlin) that tells fruit quality apart.</p><a class="tautan" href="https://github.com/pebipebriansah/FruitIdentifier" target="_blank" rel="noopener">View code →</a></div>
+      <div><h4>AR Heritage Objects</h4><p>Thesis: augmented reality that recognises heritage objects of Nunuk Baru village using Canny Edge Detection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <h2>Skills</h2>
+  <div class="skill">
+    <div><h3 class="y">Frontend &amp; Mobile</h3><ul class="chips"><li>JavaScript</li><li>React</li><li>Next.js</li><li>Flutter</li><li>Kotlin</li></ul></div>
+    <div><h3 class="p">Backend &amp; Database</h3><ul class="chips"><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>Python</li><li>Rust</li><li>PostgreSQL</li></ul></div>
+    <div><h3 class="b">Desktop &amp; Tools</h3><ul class="chips"><li>C#</li><li>Electron</li><li>Docker</li><li>Git</li></ul></div>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>Contact</h2>
+  <div id="rahasia">
+    <h3 class="y">Let's connect</h3>
+    <p>I am open to developer job opportunities.</p>
+    <div class="row">
+      <a class="btn" href="mailto:pebipebriansah160200@gmail.com">Email</a>
+      <a class="btn" href="https://wa.me/62857233336281" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="https://id.linkedin.com/in/pebi-pebriansah-8675952b3" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/pebipebriansah" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn lihat-cv" href="cv-en.pdf" target="_blank">View CV</a>
+    </div>
+    <p class="alat">pebipebriansah160200@gmail.com · +62 857-2333-36281</p>
+  </div>
+</section>
+
+<footer>© 2026 Pebi Pebriansah</footer>
+</main>
+
+<div id="maju" aria-hidden="true"></div>
+<canvas id="debu" aria-hidden="true"></canvas>
+<dialog id="lihat" aria-labelledby="lihat-judul">
+  <div class="kepala"><h2 id="lihat-judul">CV</h2><a class="btn utama" id="unduh" href="cv-en.pdf" download="CV-Pebi-Pebriansah-EN.pdf">Download PDF</a><button class="btn" id="tutup" type="button">Close</button></div>
+  <div class="isi"><img alt=""></div>
+</dialog>
+
+<script>
+/* coretan menggambar saat terlihat */
+const gambar = document.querySelectorAll('.draw');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .4 });
+  gambar.forEach(g => io.observe(g));
+} else gambar.forEach(g => g.classList.add('on'));
+
+/* garis perjalanan mengikuti gulir */
+const wrap = document.querySelector('.wrap'), jalur = document.getElementById('jalur'), path = jalur.firstElementChild;
+const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bentuk() {
+  const h = wrap.offsetHeight;
+  jalur.setAttribute('viewBox', '0 0 30 ' + h);
+  let d = 'M15 80', arah = 12;
+  for (let y = 80; y < h - 200; y += 160, arah = -arah) d += ' q ' + arah + ' 80 0 160';
+  path.setAttribute('d', d);
+  path.setAttribute('pathLength', '1');
+  path.style.strokeDasharray = 1;
+  gulir();
+}
+function gulir() {
+  const r = wrap.getBoundingClientRect();
+  const p = Math.max(0, Math.min(1, (innerHeight * .8 - r.top) / r.height));
+  path.style.strokeDashoffset = diam ? 0 : 1 - p;
+}
+addEventListener('scroll', gulir, { passive: true });
+addEventListener('resize', bentuk);
+addEventListener('load', bentuk);
+bentuk();
+
+/* efek interaktif */
+const halus = matchMedia('(pointer: fine)').matches && !diam;
+
+// nama ditulis huruf demi huruf
+const h1 = document.querySelector('.hero h1');
+if (!diam) {
+  h1.setAttribute('aria-label', h1.innerText.replace(/\s+/g, ' '));
+  let n = 0;
+  const pecah = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 1) return pecah(c);
+    const f = document.createDocumentFragment();
+    c.textContent.split(/( )/).forEach(kata => {
+      if (!kata.trim()) return f.append(kata);
+      const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden', 'true');
+      [...kata].forEach(h => { const s = document.createElement('span'); s.className = 'huruf'; s.style.animationDelay = (n++ * .05) + 's'; s.textContent = h; w.append(s); });
+      f.append(w);
+    });
+    c.replaceWith(f);
+  });
+  pecah(h1);
+}
+
+// kalimat pembuka berganti
+const lead = document.querySelector('.hero .lead');
+if (!diam && lead.textContent.includes('web, mobile, and desktop')) {
+  lead.innerHTML = lead.innerHTML.replace('web, mobile, and desktop', '<span class="ketik">web</span>');
+  const k = lead.querySelector('.ketik'), kata = ['web', 'mobile', 'desktop'];
+  let i = 0, j = 3, hapus = true;
+  const ketik = () => {
+    j += hapus ? -1 : 1;
+    k.textContent = kata[i].slice(0, j);
+    let jeda = hapus ? 55 : 110;
+    if (!hapus && j === kata[i].length) { hapus = true; jeda = 1600; }
+    else if (hapus && j === 0) { hapus = false; i = (i + 1) % kata.length; jeda = 250; }
+    setTimeout(ketik, jeda);
+  };
+  setTimeout(ketik, 2200);
+}
+
+// muncul saat digulir + angka menghitung
+const blok = document.querySelectorAll('.stop, .tempel, .skill>div, .dua>div, #rahasia');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -60px 0px' });
+  blok.forEach(b => { b.classList.add('muncul'); io.observe(b); });
+}
+if (!diam) document.querySelectorAll('.fakta b').forEach(b => {
+  const akhir = parseInt(b.textContent, 10), ekor = b.textContent.replace(/^\d+/, ''), awal = akhir > 2000 ? 2000 : 0;
+  let mulai;
+  const hitung = t => { mulai ??= t; const p = Math.min(1, (t - mulai) / 1400); b.textContent = Math.round(awal + (akhir - awal) * (1 - (1 - p) ** 3)) + ekor; if (p < 1) requestAnimationFrame(hitung); };
+  requestAnimationFrame(hitung);
+});
+
+// garis progres + menu aktif
+const maju = document.getElementById('maju'), tautMenu = [...document.querySelectorAll('.menu a[href^="#"]')];
+function progres() {
+  maju.style.transform = 'scaleX(' + scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ')';
+  let aktif;
+  tautMenu.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .5) aktif = a; });
+  tautMenu.forEach(a => a.classList.toggle('aktif', a === aktif));
+}
+addEventListener('scroll', progres, { passive: true }); progres();
+
+// foto miring mengikuti kursor
+if (halus) document.querySelectorAll('.foto').forEach(f => {
+  f.addEventListener('pointermove', e => {
+    const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    f.classList.add('miring');
+    f.style.transform = `perspective(800px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg) scale(1.04)`;
+    f.style.setProperty('--gx', x * 100 + '%'); f.style.setProperty('--gy', y * 100 + '%');
+  });
+  f.addEventListener('pointerleave', () => { f.classList.remove('miring'); f.style.transform = ''; });
+});
+
+// debu kapur mengikuti kursor, meletup saat klik
+if (halus) {
+  const kanvas = document.getElementById('debu'), g = kanvas.getContext('2d');
+  const warna = ['#f1f0e8', '#ffe28a', '#ffb3b0', '#a9d8ff'];
+  let butir = [], jalan = false;
+  const ukur = () => { kanvas.width = innerWidth; kanvas.height = innerHeight; };
+  const gambarDebu = () => {
+    g.clearRect(0, 0, kanvas.width, kanvas.height);
+    butir = butir.filter(b => (b.u -= .025) > 0);
+    butir.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .06; g.globalAlpha = b.u; g.fillStyle = b.w; g.fillRect(b.x, b.y, b.r, b.r); });
+    jalan = butir.length > 0;
+    if (jalan) requestAnimationFrame(gambarDebu);
+  };
+  const tabur = (x, y, n, laju) => {
+    for (let i = 0; i < n; i++) butir.push({ x, y, vx: (Math.random() - .5) * laju, vy: (Math.random() - .6) * laju, r: 1 + Math.random() * 2.5, u: .5 + Math.random() * .5, w: warna[Math.random() * 4 | 0] });
+    if (butir.length > 400) butir.splice(0, butir.length - 400);
+    if (!jalan) { jalan = true; requestAnimationFrame(gambarDebu); }
+  };
+  ukur(); addEventListener('resize', ukur);
+  addEventListener('pointermove', e => {
+    tabur(e.clientX, e.clientY, 2, 1.2);
+    document.querySelectorAll('.coret span').forEach(s => {
+      s.style.setProperty('--x', (e.clientX / innerWidth - .5) * s.dataset.d + 'px');
+      s.style.setProperty('--y', (e.clientY / innerHeight - .5) * s.dataset.d + 'px');
+    });
+  });
+  addEventListener('pointerdown', e => tabur(e.clientX, e.clientY, 36, 7));
+}
+
+// preview CV dan screenshot di halaman
+const dlg = document.getElementById('lihat');
+if (dlg.showModal) {
+  const judul = dlg.querySelector('h2'), gbr = dlg.querySelector('img'), unduh = document.getElementById('unduh'), isi = dlg.querySelector('.isi');
+  const buka = (src, nama, cv) => { gbr.src = src; gbr.alt = nama; judul.textContent = nama; unduh.hidden = !cv; dlg.style.width = cv ? '' : 'min(1200px,94vw)'; dlg.showModal(); isi.scrollTop = 0; };
+  document.addEventListener('click', e => {
+    if (e.target.closest('.lihat-cv')) { e.preventDefault(); return buka('img/cv-preview-en.jpg', 'CV Pebi Pebriansah', true); }
+    const a = e.target.closest('a[href^="img/"]'), f = e.target.closest('.foto');
+    const img = a ? a.querySelector('img') : f && f.querySelector('img');
+    if (img) { e.preventDefault(); buka(img.getAttribute('src'), img.alt, false); }
+  });
+  document.getElementById('tutup').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>
