@@ -183,7 +183,7 @@ html,body{overflow-x:clip}
   <div class="aksi"><a class="btn utama" href="#project">Lihat project</a><a class="btn" href="#kontak">Hubungi saya</a><a class="btn lihat-cv" href="cv.pdf" target="_blank">Lihat CV</a></div>
   <ul class="fakta">
     <li><b>2020</b>mulai freelance</li>
-    <li><b>650+</b>guru pengguna Guruin</li>
+    <li><b>±650</b>guru pengguna Guruin</li>
     <li><b>3</b>platform: web, mobile, desktop</li>
   </ul>
 </section>
@@ -196,7 +196,7 @@ html,body{overflow-x:clip}
   <div class="stop"><div class="date">Januari 2020</div><h3>Freelance Developer</h3><p>Membuat aplikasi sesuai kebutuhan klien, mulai dari analisis sampai serah terima.</p></div>
   <div class="stop"><div class="date">Juni 2023</div><h3>Guru RPL, SMK Nailul Khoir</h3><p>Mengajar pemrograman, memeriksa kode, dan membimbing project siswa.</p></div>
   <div class="stop"><div class="date">Mei 2024</div><h3>Sertifikat IT Support</h3><p>Jaringan, troubleshooting, administrasi sistem, dan dasar keamanan.</p></div>
-  <div class="stop"><div class="date">September 2026</div><h3 class="y">Pengembang Guruin</h3><p>Merancang dan mengembangkan sendiri aplikasi pembuat soal berbasis AI. Digunakan sekitar 650 guru.</p></div>
+  <div class="stop"><div class="date">September 2026</div><h3 class="y">Pengembang Guruin</h3><p>Merancang dan mengembangkan sendiri aplikasi pembuat soal berbasis AI. Digunakan kurang lebih 650 guru.</p></div>
 </section>
 
 <section id="project">
@@ -376,9 +376,9 @@ if ('IntersectionObserver' in window) {
   blok.forEach(b => { b.classList.add('muncul'); io.observe(b); });
 }
 if (!diam) document.querySelectorAll('.fakta b').forEach(b => {
-  const akhir = parseInt(b.textContent, 10), ekor = b.textContent.replace(/^\d+/, ''), awal = akhir > 2000 ? 2000 : 0;
+  const akhir = parseInt(b.textContent.replace(/\D/g, ''), 10), [kepala, ekor] = b.textContent.split(/\d+/), awal = akhir > 2000 ? 2000 : 0;
   let mulai;
-  const hitung = t => { mulai ??= t; const p = Math.min(1, (t - mulai) / 1400); b.textContent = Math.round(awal + (akhir - awal) * (1 - (1 - p) ** 3)) + ekor; if (p < 1) requestAnimationFrame(hitung); };
+  const hitung = t => { mulai ??= t; const p = Math.min(1, (t - mulai) / 1400); b.textContent = kepala + Math.round(awal + (akhir - awal) * (1 - (1 - p) ** 3)) + ekor; if (p < 1) requestAnimationFrame(hitung); };
   requestAnimationFrame(hitung);
 });
 
