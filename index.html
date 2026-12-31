@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pebi Pebriansah | Fullstack Developer</title>
@@ -109,6 +110,60 @@ h2{display:inline-block;border-bottom:3px solid var(--yellow);border-radius:0 0 
   .tempel .foto.kosong{min-height:220px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* efek */
+#maju{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);z-index:30;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--pink))}
+#debu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+.menu a.aktif{color:var(--yellow);text-decoration:underline wavy;text-underline-offset:6px}
+.hero{position:relative}
+.coret{position:absolute;inset:0;pointer-events:none;font-family:var(--hand);color:var(--blue);z-index:-1}
+.coret span{position:absolute;font-size:26px;opacity:.3;translate:var(--x,0) var(--y,0);transition:translate .4s ease-out;animation:ayun 6s ease-in-out infinite alternate;white-space:nowrap}
+.coret span:nth-child(even){color:var(--pink);animation-delay:-3s}
+@keyframes ayun{to{transform:translateY(-16px) rotate(6deg)}}
+.huruf{display:inline-block;opacity:0;animation:tulis .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes tulis{from{opacity:0;transform:translateY(18px) rotate(-12deg) scale(.6)}to{opacity:1;transform:none}}
+.ketik{font-family:var(--hand);color:var(--yellow);border-right:3px solid var(--yellow);margin-right:-3px;animation:kedip .8s steps(1) infinite}
+@keyframes kedip{50%{border-color:transparent}}
+.btn{transition:transform .2s,box-shadow .2s;cursor:pointer}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.pita{overflow:hidden;margin:10px 0 56px;padding:12px 0;border-block:2px dashed rgba(241,240,232,.25);transform:rotate(-1deg);font-family:var(--hand);font-size:20px;color:var(--dim)}
+.pita>div{display:flex;width:max-content;animation:jalan 32s linear infinite}
+.pita span{white-space:pre}
+.pita:hover>div{animation-play-state:paused}
+@keyframes jalan{to{transform:translateX(-50%)}}
+.js .muncul{opacity:0;translate:0 46px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.js .muncul.tampak{opacity:1;translate:none}
+.foto{will-change:transform;cursor:zoom-in}
+.foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s}
+.foto:hover::after{opacity:1}
+.foto.miring{transition:transform .08s linear;box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.kecil a{cursor:zoom-in}
+.chips li{transition:transform .2s,background .2s}
+.chips li:hover{transform:translateY(-4px) rotate(-3deg);background:var(--yellow);color:var(--board)}
+.stop,.skill>div,.dua>div{transition:border-color .25s,box-shadow .25s,opacity .7s,translate .7s}
+.stop:hover,.skill>div:hover,.dua>div:hover{border-color:var(--yellow);box-shadow:0 0 26px rgba(255,226,138,.16)}
+dialog#lihat{margin:auto;width:min(880px,94vw);max-height:92vh;padding:0;border:3px solid var(--chalk);border-radius:16px;background:var(--board);color:var(--chalk);overflow:hidden}
+dialog#lihat[open]{display:flex;flex-direction:column;animation:buka .3s cubic-bezier(.2,1.3,.4,1)}
+dialog#lihat::backdrop{background:rgba(8,20,17,.82);backdrop-filter:blur(6px)}
+@keyframes buka{from{opacity:0;transform:scale(.88)}}
+#lihat .kepala{display:flex;gap:10px;align-items:center;padding:12px 16px}
+#lihat h2{margin:0 auto 0 0;font-size:20px;border:0;padding:0}
+#lihat .btn{margin:0;background:transparent;font-size:15px;color:var(--chalk);font-family:var(--hand)}
+#lihat .btn.utama{background:var(--yellow);color:var(--board)}
+#lihat .isi{overflow:auto;padding:0 16px 16px;min-height:0}
+#lihat img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
+html,body{overflow-x:clip}
+.wrap,.coret{overflow-x:clip}
+@media (max-width:600px){
+  .coret span{font-size:18px;opacity:.13}
+  #lihat .kepala{padding:10px;gap:6px}
+  #lihat h2{font-size:15px}
+  #lihat .btn{padding:4px 12px;font-size:13px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  .huruf{opacity:1;animation:none}.pita>div,.coret span,.ketik,dialog#lihat[open]{animation:none}
+  .js .muncul{opacity:1;translate:none}#debu{display:none}
+}
 </style>
 </head>
 <body>
@@ -117,16 +172,21 @@ h2{display:inline-block;border-bottom:3px solid var(--yellow);border-radius:0 0 
 <svg id="jalur" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path/></svg>
 
 <section class="hero">
+  <div class="coret" aria-hidden="true">
+    <span data-d="28" style="left:66%;top:14%">&lt;/&gt;</span><span data-d="-18" style="left:84%;top:34%">{ }</span><span data-d="40" style="left:74%;top:66%">SELECT *</span><span data-d="-30" style="left:91%;top:74%">=&gt;</span><span data-d="16" style="left:90%;top:12%">fn()</span><span data-d="-12" style="left:62%;top:82%">git push</span>
+  </div>
   <h1>Pebi Pebriansah<br><span class="y">Fullstack Developer</span></h1>
   <svg class="chalk draw garis" viewBox="0 0 400 18" aria-hidden="true"><path pathLength="1" d="M4 10C90 3 190 14 396 6"/></svg>
   <p class="lead">Saya membuat aplikasi web, mobile, dan desktop. Saat ini juga mengajar Rekayasa Perangkat Lunak di SMK Nailul Khoir, Majalengka.</p>
-  <div class="aksi"><a class="btn utama" href="#project">Lihat project</a><a class="btn" href="#kontak">Hubungi saya</a><a class="btn" href="cv.pdf" download="CV-Pebi-Pebriansah.pdf">Unduh CV</a></div>
+  <div class="aksi"><a class="btn utama" href="#project">Lihat project</a><a class="btn" href="#kontak">Hubungi saya</a><a class="btn lihat-cv" href="cv.pdf" target="_blank">Lihat CV</a></div>
   <ul class="fakta">
     <li><b>2020</b>mulai freelance</li>
     <li><b>650+</b>guru pengguna Guruin</li>
     <li><b>3</b>platform: web, mobile, desktop</li>
   </ul>
 </section>
+
+<div class="pita" aria-label="Teknologi yang dipakai"><div><span>React · Next.js · Laravel · PHP · Python · FastAPI · Rust · PostgreSQL · Flutter · Kotlin · C# · Electron · Docker · Git · </span><span aria-hidden="true">React · Next.js · Laravel · PHP · Python · FastAPI · Rust · PostgreSQL · Flutter · Kotlin · C# · Electron · Docker · Git · </span></div></div>
 
 <section id="pengalaman">
   <h2>Pengalaman</h2>
@@ -221,7 +281,7 @@ h2{display:inline-block;border-bottom:3px solid var(--yellow);border-radius:0 0 
       <a class="btn" href="https://wa.me/62857233336281" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn" href="https://id.linkedin.com/in/pebi-pebriansah-8675952b3" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/pebipebriansah" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="cv.pdf" download="CV-Pebi-Pebriansah.pdf">Unduh CV</a>
+      <a class="btn lihat-cv" href="cv.pdf" target="_blank">Lihat CV</a>
     </div>
     <p class="alat">pebipebriansah160200@gmail.com · 0857-2333-36281</p>
   </div>
@@ -229,6 +289,13 @@ h2{display:inline-block;border-bottom:3px solid var(--yellow);border-radius:0 0 
 
 <footer>© 2026 Pebi Pebriansah</footer>
 </main>
+
+<div id="maju" aria-hidden="true"></div>
+<canvas id="debu" aria-hidden="true"></canvas>
+<dialog id="lihat" aria-labelledby="lihat-judul">
+  <div class="kepala"><h2 id="lihat-judul">CV</h2><a class="btn utama" id="unduh" href="cv.pdf" download="CV-Pebi-Pebriansah.pdf">Unduh PDF</a><button class="btn" id="tutup" type="button">Tutup</button></div>
+  <div class="isi"><img alt=""></div>
+</dialog>
 
 <script>
 /* coretan menggambar saat terlihat */
@@ -261,6 +328,122 @@ addEventListener('resize', bentuk);
 addEventListener('load', bentuk);
 bentuk();
 
+/* efek interaktif */
+const halus = matchMedia('(pointer: fine)').matches && !diam;
+
+// nama ditulis huruf demi huruf
+const h1 = document.querySelector('.hero h1');
+if (!diam) {
+  h1.setAttribute('aria-label', h1.innerText.replace(/\s+/g, ' '));
+  let n = 0;
+  const pecah = node => [...node.childNodes].forEach(c => {
+    if (c.nodeType === 1) return pecah(c);
+    const f = document.createDocumentFragment();
+    c.textContent.split(/( )/).forEach(kata => {
+      if (!kata.trim()) return f.append(kata);
+      const w = document.createElement('span'); w.style.whiteSpace = 'nowrap'; w.setAttribute('aria-hidden', 'true');
+      [...kata].forEach(h => { const s = document.createElement('span'); s.className = 'huruf'; s.style.animationDelay = (n++ * .05) + 's'; s.textContent = h; w.append(s); });
+      f.append(w);
+    });
+    c.replaceWith(f);
+  });
+  pecah(h1);
+}
+
+// kalimat pembuka berganti
+const lead = document.querySelector('.hero .lead');
+if (!diam && lead.textContent.includes('web, mobile, dan desktop')) {
+  lead.innerHTML = lead.innerHTML.replace('web, mobile, dan desktop', '<span class="ketik">web</span>');
+  const k = lead.querySelector('.ketik'), kata = ['web', 'mobile', 'desktop', 'berbasis AI'];
+  let i = 0, j = 3, hapus = true;
+  const ketik = () => {
+    j += hapus ? -1 : 1;
+    k.textContent = kata[i].slice(0, j);
+    let jeda = hapus ? 55 : 110;
+    if (!hapus && j === kata[i].length) { hapus = true; jeda = 1600; }
+    else if (hapus && j === 0) { hapus = false; i = (i + 1) % kata.length; jeda = 250; }
+    setTimeout(ketik, jeda);
+  };
+  setTimeout(ketik, 2200);
+}
+
+// muncul saat digulir + angka menghitung
+const blok = document.querySelectorAll('.stop, .tempel, .skill>div, .dua>div, #rahasia');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(a => a.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -60px 0px' });
+  blok.forEach(b => { b.classList.add('muncul'); io.observe(b); });
+}
+if (!diam) document.querySelectorAll('.fakta b').forEach(b => {
+  const akhir = parseInt(b.textContent, 10), ekor = b.textContent.replace(/^\d+/, ''), awal = akhir > 2000 ? 2000 : 0;
+  let mulai;
+  const hitung = t => { mulai ??= t; const p = Math.min(1, (t - mulai) / 1400); b.textContent = Math.round(awal + (akhir - awal) * (1 - (1 - p) ** 3)) + ekor; if (p < 1) requestAnimationFrame(hitung); };
+  requestAnimationFrame(hitung);
+});
+
+// garis progres + menu aktif
+const maju = document.getElementById('maju'), tautMenu = [...document.querySelectorAll('.menu a')];
+function progres() {
+  maju.style.transform = 'scaleX(' + scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ')';
+  let aktif;
+  tautMenu.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .5) aktif = a; });
+  tautMenu.forEach(a => a.classList.toggle('aktif', a === aktif));
+}
+addEventListener('scroll', progres, { passive: true }); progres();
+
+// foto miring mengikuti kursor
+if (halus) document.querySelectorAll('.foto').forEach(f => {
+  f.addEventListener('pointermove', e => {
+    const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    f.classList.add('miring');
+    f.style.transform = `perspective(800px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 12}deg) scale(1.04)`;
+    f.style.setProperty('--gx', x * 100 + '%'); f.style.setProperty('--gy', y * 100 + '%');
+  });
+  f.addEventListener('pointerleave', () => { f.classList.remove('miring'); f.style.transform = ''; });
+});
+
+// debu kapur mengikuti kursor, meletup saat klik
+if (halus) {
+  const kanvas = document.getElementById('debu'), g = kanvas.getContext('2d');
+  const warna = ['#f1f0e8', '#ffe28a', '#ffb3b0', '#a9d8ff'];
+  let butir = [], jalan = false;
+  const ukur = () => { kanvas.width = innerWidth; kanvas.height = innerHeight; };
+  const gambarDebu = () => {
+    g.clearRect(0, 0, kanvas.width, kanvas.height);
+    butir = butir.filter(b => (b.u -= .025) > 0);
+    butir.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .06; g.globalAlpha = b.u; g.fillStyle = b.w; g.fillRect(b.x, b.y, b.r, b.r); });
+    jalan = butir.length > 0;
+    if (jalan) requestAnimationFrame(gambarDebu);
+  };
+  const tabur = (x, y, n, laju) => {
+    for (let i = 0; i < n; i++) butir.push({ x, y, vx: (Math.random() - .5) * laju, vy: (Math.random() - .6) * laju, r: 1 + Math.random() * 2.5, u: .5 + Math.random() * .5, w: warna[Math.random() * 4 | 0] });
+    if (butir.length > 400) butir.splice(0, butir.length - 400);
+    if (!jalan) { jalan = true; requestAnimationFrame(gambarDebu); }
+  };
+  ukur(); addEventListener('resize', ukur);
+  addEventListener('pointermove', e => {
+    tabur(e.clientX, e.clientY, 2, 1.2);
+    document.querySelectorAll('.coret span').forEach(s => {
+      s.style.setProperty('--x', (e.clientX / innerWidth - .5) * s.dataset.d + 'px');
+      s.style.setProperty('--y', (e.clientY / innerHeight - .5) * s.dataset.d + 'px');
+    });
+  });
+  addEventListener('pointerdown', e => tabur(e.clientX, e.clientY, 36, 7));
+}
+
+// preview CV dan screenshot di halaman
+const dlg = document.getElementById('lihat');
+if (dlg.showModal) {
+  const judul = dlg.querySelector('h2'), gbr = dlg.querySelector('img'), unduh = document.getElementById('unduh'), isi = dlg.querySelector('.isi');
+  const buka = (src, nama, cv) => { gbr.src = src; gbr.alt = nama; judul.textContent = nama; unduh.hidden = !cv; dlg.style.width = cv ? '' : 'min(1200px,94vw)'; dlg.showModal(); isi.scrollTop = 0; };
+  document.addEventListener('click', e => {
+    if (e.target.closest('.lihat-cv')) { e.preventDefault(); return buka('img/cv-preview.jpg', 'CV Pebi Pebriansah', true); }
+    const a = e.target.closest('a[href^="img/"]'), f = e.target.closest('.foto');
+    const img = a ? a.querySelector('img') : f && f.querySelector('img');
+    if (img) { e.preventDefault(); buka(img.getAttribute('src'), img.alt, false); }
+  });
+  document.getElementById('tutup').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
 </script>
 </body>
 </html>
